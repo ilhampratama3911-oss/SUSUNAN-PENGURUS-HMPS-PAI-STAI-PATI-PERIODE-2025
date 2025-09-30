@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Organisasi Rata Kiri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .organization-chart {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* --- CSS Flexbox untuk Hierarki --- */
+        .level {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .node-container {
+            position: relative;
+            padding: 0 15px;
+        }
+
+        /* Gaya Umum untuk Setiap Kotak Jabatan */
+        .node {
+            background-color: #fff;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            min-width: 180px; /* Diperlebar sedikit agar teks rata kiri terlihat baik */
+            
+            /* 🔥 PERUBAHAN UTAMA: Membuat teks di dalam kotak rata KIRI */
+            text-align: left; 
+            
+            transition: all 0.3s ease;
+        }
+        .node:hover {
+            box-shadow: 0 4px 10px rgba(44, 62, 80, 0.2);
+            border-color: #3498db;
+            transform: translateY(-2px);
+        }
+        
+        /* Gaya Khusus untuk Level Tertinggi */
+        .node-top {
+            background-color: #e74c3c;
+            color: white;
+            border-color: #c0392b;
+            font-size: 1.1em;
+            font-weight: bold;
+            /* Perlu disetel RATA TENGAH untuk node paling atas (direktur) agar konsisten dengan layout utama */
+            text-align: center; 
+        }
+        /* Ikon di node RATA KIRI */
+        .node i {
+            margin-right: 8px;
+        }
+
+        /* Pengaturan Nama dan Jabatan KE BAWAH */
+        .jabatan {
+            font-weight: bold;
+            font-size: 1em;
+            display: block;
+            margin-top: 5px;
+            margin-bottom: 3px;
+        }
+        .nama {
+            font-size: 0.85em;
+            font-style: italic;
+            color: #7f8c8d;
+            display: block;
+        }
+        .node-top .nama {
+            color: #f8f8f8;
+            font-style: normal;
+        }
+        /* ------------------------------------------- */
+
+
+        /* --- Konektor (Garis Vertikal dan Horizontal) --- */
+        .node-container::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background-color: #34495e;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        .level:last-child .node-container::after {
+            content: none;
+        }
+        .node-top::after {
+            content: '';
+            top: 100%;
+            height: 30px;
+        }
+        .level-row {
+            padding-top: 20px;
+            position: relative;
+        }
+        .level-row:nth-child(2)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background-color: #34495e;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="organization-chart">
+        <h1>SUSUNAN PENGURUS HMPS PAI STAI PATI PERIODE 2025</h1>
+
+        <div class="level-row">
+            <ul class="level">
+                <li class="node-container">
+                    <div class="node node-top">
+                        <i class="fas fa-user-tie"></i>
+                        <span class="jabatan">1. BADAN PENGURUS HARIAN (BPH)</span>
+                        <span class="nama">a. Ketua Umum : Febriyanto Indra Kurniawan</span>
+                        <span class="nama">b. Sekretaris 1 : Nadila Ayu Wardani</span>
+                        <span class="nama">c. Sekretaris 2 : Fathimatuz Zahro’</span>
+                        <span class="nama">d. Bendahara 1 : Lutfiani Zahra Safilla</span>
+                        <span class="nama">e. Bendahara 2 : Erika Maulani Putri</span>
+                  
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="level-row">
+            <ul class="level">
+                <li class="node-container">
+                    <div class="node">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="jabatan">2. DEPARTEMEN PENDIDIKAN</span>
+                        <span class="nama">a. Koordinator : Muhammad Haizun Ni’am</span>
+                        <span class="nama">b. Anggota :</span>
+                        <span class="nama">- Anandita Itiqomah</span>
+                        <span class="nama">- Siti Nur Fasanah</span>
+                        <span class="nama">- Cindi Afriyanti</span>
+                        <span class="nama">- Tiara Ramadhani</span>
+                    </div>
+                </li>
+                <li class="node-container">
+                    <div class="node">
+                        <i class="fas fa-cogs"></i>
+                        <span class="jabatan">3. DEPARTEMEN INFORMASI & KOMUNIKASI</span>
+                        <span class="nama">a. Koordinator : Ilham Pratama</span>
+                        <span class="nama">b. Anggota :</span>
+                        <span class="nama">- Muhammad Amirul Mu’minin</span>
+                        <span class="nama">- Nur Kholiq Rizqi</span>
+                        <span class="nama">- Nela Rofa’atul Kasanah</span>
+                    </div>
+                </li>
+                <li class="node-container">
+                    <div class="node">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span class="jabatan">3. DEPARTEMEN KEWIRAUSAHAAN</span>
+                        <span class="nama">a. Koordinator : Naila Lailatul Maghfuroho</span>
+                        <span class="nama">b. Anggota :</span>
+                        <span class="nama">- Ananda Putri Vinata</span>
+                        <span class="nama">- Farid Uzhma Al-Imami</span>
+                        <span class="nama">- Dhieta Ratu Nirmala</span>
+                        <span class="nama">- Durrotun Najwa </span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="level-row">
+            <ul class="level">
+                <li class="node-container" style="visibility: hidden; padding: 0 15px;"><div class="node">Staf</div></li>
+                <li class="node-container" style="visibility: hidden; padding: 0 15px;"><div class="node">Staf</div></li>
+                
+                <li class="node-container">
+                    <div class="node">
+                        <i class="fas fa-bullhorn"></i>
+                        <span class="jabatan">4. DEPARTEMEN KEAGAMAAN & SOSIAL</span>
+                        <span class="nama">a. Koordinator : Laili Nailur Rohmah</span>
+                        <span class="nama">b. Anggota :</span>
+                        <span class="nama">- Luthfiyatin Nur Inayah</span>
+                        <span class="nama">- Dwi Nur Laili Maftuhatus Shofa</span>
+                        <span class="nama">- M. Aufa Anwaril Akbar</span>
+                        <span class="nama">- Syamsul Huda Romadhonii</span>
+                    </div>
+                </li>
+                
+                <li class="node-container" style="visibility: hidden; padding: 0 465px;"><div class="node">Staf</div></li>
+            </ul>
+        </div>
+        
+    </div>
+
+</body>
+</html>
